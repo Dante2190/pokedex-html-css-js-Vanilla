@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokédex — Vanilla JS</title>
+    <link rel="stylesheet" href="css/main.css" />
+
+    <!-- <script src="js/filtros.js" defer></script> -->
+</head>
+
+<body>
+    <header class="container">
+        <h1>Pokédex</h1>
+        <p class="subtitle">Listado con paginación</p>
+    </header>
+
+    <main class="container">
+
+        <form id="searchForm" class="search" role="search" autocomplete="off">
+            <input id="search" type="search" placeholder="Buscar por nombre (min. 3 letras)…" />
+            <button id="clearSearch" type="button" hidden>&times;</button>
+        </form>
+
+        <!-- Chips filtros-->
+        <div class="chips">
+            <div>
+                <div class="chip-title">Filtrar por Tipo:</div>
+                <div id="type-chips" class="chip-row"></div>
+            </div>
+            <div>
+                <div class="chip-title">Filtrar por Generación:</div>
+                <div id="gen-chips" class="chip-row"></div>
+            </div>
+            <div>
+                <div class="chip-title">Filtrar por Rareza:</div>
+                <div id="rarity-chips" class="chip-row"></div>
+            </div>
+        </div>
+
+        </header>
+
+        <div id="status" class="status" style="display:none">Cargando…</div>
+
+        <section id="pokedex" class="grid" aria-live="polite" aria-busy="true"></section>
+
+
+        <!-- Modal de Detalles -->
+        <div id="modal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="1"></div>
+            <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <button class="modal-close" type="button" aria-label="Cerrar" data-close="1">×</button>
+                <div id="modalContent" class="modal-content"></div>
+            </div>
+        </div>
+
+
+        <!-- Paginación -->
+        <nav class="pagination">
+            <button id="prevPage" type="button">Anterior</button>
+            <ul id="pageList" class="pages"></ul>
+            <button id="nextPage" type="button">Siguiente</button>
+        </nav>
+    </main>
+
+    <footer class="container footer">
+        <small>Datos de <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a>.</small>
+    </footer>
+
+    <!-- <script src="js/main.js"></script> -->
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
